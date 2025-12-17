@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bill History"
+        android:textSize="24sp"
+        android:textColor="#2196F3"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="16dp"
+        android:layout_alignParentTop="true"
+        android:background="@android:color/white"
+        android:elevation="4dp"/>
+
+    <!-- Empty State -->
+    <TextView
+        android:id="@+id/textViewEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No bills saved yet!"
+        android:textSize="18sp"
+        android:textColor="#333333"
+        android:layout_centerInParent="true"
+        android:visibility="gone"/>
+
+    <!-- List View -->
+    <ListView
+        android:id="@+id/listViewHistory"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/title"
+        android:layout_above="@+id/buttonBackHistory"
+        android:divider="#2196F3"
+        android:dividerHeight="1dp"
+        android:padding="8dp"/>
+
+    <!-- Back Button -->
+    <Button
+        android:id="@+id/buttonBackHistory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BACK TO CALCULATOR"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        android:background="@drawable/button_background"
+        android:textColor="@android:color/white"/>
+
+</RelativeLayout>
