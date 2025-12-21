@@ -27,7 +27,17 @@
             android:textColor="#2196F3"
             android:textStyle="bold"
             android:layout_marginTop="10dp"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Student Photo -->
+        <ImageView
+            android:id="@+id/imageViewStudent"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginBottom="20dp"
+            android:src="@drawable/student_photo"
+            android:scaleType="centerCrop"
+            android:background="@drawable/circle_background"/>
 
         <!-- Developer Info Card -->
         <LinearLayout
@@ -36,7 +46,7 @@
             android:orientation="vertical"
             android:background="@drawable/results_background"
             android:padding="25dp"
-            android:layout_marginBottom="30dp">
+            android:layout_marginBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -59,7 +69,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Name:"
+                    android:text="Full Name:"
                     android:textSize="16sp"
                     android:textColor="#333333"/>
 
@@ -150,16 +160,45 @@
 
         </LinearLayout>
 
+        <!-- Instructions Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/results_background"
+            android:padding="20dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📱 How to Use This App"
+                android:textSize="20sp"
+                android:textColor="#2196F3"
+                android:textStyle="bold"
+                android:layout_marginBottom="15dp"
+                android:gravity="center"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1️⃣ Select a month from the dropdown list\n\n2️⃣ Enter electricity units used (1-1000 kWh)\n\n3️⃣ Adjust rebate percentage using the slider (0-5%)\n\n4️⃣ Click CALCULATE BILL to see results\n\n5️⃣ Click SAVE to store the bill in database\n\n6️⃣ Click VIEW HISTORY to see all saved bills\n\n7️⃣ Click any bill to view details\n\n8️⃣ In details page, you can EDIT or DELETE the bill\n\n9️⃣ Click ABOUT to see developer information"
+                android:textSize="14sp"
+                android:textColor="#333333"
+                android:lineSpacingExtra="6dp"/>
+        </LinearLayout>
+
         <!-- GitHub Link -->
         <TextView
             android:id="@+id/textViewGitHub"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="GitHub Repository"
+            android:text="🌐 View Source Code on GitHub"
             android:textSize="16sp"
             android:textColor="#2196F3"
             android:textStyle="bold"
             android:padding="12dp"
+            android:layout_marginBottom="15dp"
             android:background="@drawable/button_background"
             android:clickable="true"
             android:focusable="true"/>
@@ -168,10 +207,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="© 2024 All Rights Reserved"
+            android:text="© 2024 All Rights Reserved\nElectricity Bill Calculator v1.0"
             android:textSize="14sp"
-            android:textColor="#333333"
-            android:layout_marginTop="30dp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
             android:layout_marginBottom="20dp"/>
 
         <!-- Back Button -->
@@ -179,8 +219,9 @@
             android:id="@+id/buttonBackAbout"
             android:layout_width="200dp"
             android:layout_height="50dp"
-            android:text="BACK"
-            android:layout_marginTop="20dp"
+            android:text="⬅ BACK TO CALCULATOR"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp"
             android:background="@drawable/button_background"
             android:textColor="@android:color/white"/>
 

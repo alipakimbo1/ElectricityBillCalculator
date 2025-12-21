@@ -8,7 +8,6 @@ public class Bill {
     private double totalCharges;
     private double finalCost;
 
-    // Constructor
     public Bill() {}
 
     public Bill(String month, double unitsUsed, double rebatePercentage,
@@ -20,7 +19,6 @@ public class Bill {
         this.finalCost = finalCost;
     }
 
-    // Getters and Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 

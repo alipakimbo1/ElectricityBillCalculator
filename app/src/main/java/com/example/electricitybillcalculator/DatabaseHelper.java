@@ -13,7 +13,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "electricity_bills.db";
     private static final int DATABASE_VERSION = 1;
 
-    // Table name and columns
     public static final String TABLE_BILLS = "bill_history";
     public static final String COLUMN_ID = "id";
     public static final String COLUMN_MONTH = "month";
@@ -23,7 +22,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMN_FINAL_COST = "final_cost";
     public static final String COLUMN_TIMESTAMP = "timestamp";
 
-    // Create table SQL
     private static final String CREATE_TABLE =
             "CREATE TABLE " + TABLE_BILLS + "(" +
                     COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT," +
@@ -50,7 +48,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // Insert a new bill
     public long insertBill(String month, double units, double rebate,
                            double totalCharges, double finalCost) {
         SQLiteDatabase db = this.getWritableDatabase();
@@ -66,7 +63,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return id;
     }
 
-    // Get all bills
     public List<Bill> getAllBills() {
         List<Bill> bills = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -92,7 +88,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return bills;
     }
 
-    // Get single bill by ID
     public Bill getBillById(int id) {
         SQLiteDatabase db = this.getReadableDatabase();
         Bill bill = null;
@@ -112,5 +107,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
         db.close();
         return bill;
+    }
+
+    public boolean updateBill(int id, String month, double units, double rebate,
+                              double totalCharges, double finalCost) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_MONTH, month);
+        values.put(COLUMN_UNITS, units);
+        values.put(COLUMN_REBATE, rebate);
+        values.put(COLUMN_TOTAL_CHARGES, totalCharges);
+        values.put(COLUMN_FINAL_COST, finalCost);
+
+        int result = db.update(TABLE_BILLS, values,
+                COLUMN_ID + " = ?",
+                new String[]{String.valueOf(id)});
+        db.close();
+        return result > 0;
+    }
+
+    public boolean deleteBill(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int result = db.delete(TABLE_BILLS,
+                COLUMN_ID + " = ?",
+                new String[]{String.valueOf(id)});
+        db.close();
+        return result > 0;
     }
 }
