@@ -26,23 +26,23 @@ public class HistoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_history);
 
-        // Set custom title
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle("Bill History");
         }
 
-        // Initialize database
+
         databaseHelper = new DatabaseHelper(this);
 
-        // Initialize views
+
         listViewHistory = findViewById(R.id.listViewHistory);
         textViewEmpty = findViewById(R.id.textViewEmpty);
         buttonBack = findViewById(R.id.buttonBackHistory);
 
-        // Load bills from database
+
         loadBills();
 
-        // Set up list view
+
         if (billList.isEmpty()) {
             textViewEmpty.setVisibility(View.VISIBLE);
             listViewHistory.setVisibility(View.GONE);
@@ -53,7 +53,7 @@ public class HistoryActivity extends AppCompatActivity {
             adapter = new BillAdapter(this, billList);
             listViewHistory.setAdapter(adapter);
 
-            // Set item click listener
+
             listViewHistory.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 @Override
                 public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
@@ -63,7 +63,7 @@ public class HistoryActivity extends AppCompatActivity {
             });
         }
 
-        // Back button
+
         buttonBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -85,7 +85,7 @@ public class HistoryActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh list when returning from detail activity
+
         loadBills();
         if (adapter != null) {
             adapter.notifyDataSetChanged();

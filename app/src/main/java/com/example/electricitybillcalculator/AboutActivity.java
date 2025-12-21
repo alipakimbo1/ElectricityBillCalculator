@@ -28,18 +28,18 @@ public class AboutActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
 
-        // Set custom title
+
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle("About");
         }
 
-        // Initialize views
+
         initViews();
 
-        // Set your personal information
+
         setPersonalInformation();
 
-        // Set up click listeners
+
         setupClickListeners();
     }
 
@@ -62,7 +62,7 @@ public class AboutActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        // GitHub link click listener
+
         textViewGitHub.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -70,7 +70,7 @@ public class AboutActivity extends AppCompatActivity {
             }
         });
 
-        // Student photo click listener (optional)
+
         imageViewStudent.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -78,7 +78,7 @@ public class AboutActivity extends AppCompatActivity {
             }
         });
 
-        // Back button
+
         buttonBackAbout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -90,15 +90,15 @@ public class AboutActivity extends AppCompatActivity {
     private void openGitHubLink() {
         String githubUrl = "https://github.com/alipakimbo1/ElectricityBillCalculator";
 
-        // Try to open URL
+
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(githubUrl));
 
-        // Verify that there's an app to handle this intent
+
         PackageManager packageManager = getPackageManager();
         if (intent.resolveActivity(packageManager) != null) {
             startActivity(intent);
         } else {
-            // No browser found - show dialog with link
+
             showNoBrowserDialog();
         }
     }

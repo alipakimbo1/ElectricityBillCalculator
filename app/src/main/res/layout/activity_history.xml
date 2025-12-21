@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="#F5F5F5">
 
-    <!-- Title -->
+
     <TextView
         android:id="@+id/title"
         android:layout_width="match_parent"
@@ -19,7 +19,7 @@
         android:background="@android:color/white"
         android:elevation="4dp"/>
 
-    <!-- Empty State -->
+
     <TextView
         android:id="@+id/textViewEmpty"
         android:layout_width="wrap_content"
@@ -30,7 +30,7 @@
         android:layout_centerInParent="true"
         android:visibility="gone"/>
 
-    <!-- List View -->
+
     <ListView
         android:id="@+id/listViewHistory"
         android:layout_width="match_parent"
@@ -41,7 +41,7 @@
         android:dividerHeight="1dp"
         android:padding="8dp"/>
 
-    <!-- Back Button -->
+
     <Button
         android:id="@+id/buttonBackHistory"
         android:layout_width="match_parent"
